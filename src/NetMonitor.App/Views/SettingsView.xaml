@@ -1,0 +1,95 @@
+<UserControl x:Class="NetMonitor.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="8" MaxWidth="900" HorizontalAlignment="Left">
+            <GroupBox Header="Veri klasörü">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap" Foreground="#555" Margin="0,0,0,6"
+                               Text="Kurallar, firma renkleri, ayarlar, ASN veritabanı ve yedekler bu klasörde tutulur." />
+                    <TextBlock>
+                        <Run Text="Şu anki klasör: " /><Run Text="{Binding CurrentDataFolder, Mode=OneWay}" FontWeight="SemiBold" />
+                    </TextBlock>
+                    <TextBlock Foreground="#777" Margin="0,2,0,8">
+                        <Run Text="Varsayılan: " /><Run Text="{Binding DefaultDataFolder, Mode=OneWay}" />
+                    </TextBlock>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Varsayılan" Command="{Binding UseDefaultFolderCommand}" Margin="6,0,0,0" />
+                        <Button DockPanel.Dock="Right" Content="Gözat..." Command="{Binding BrowseFolderCommand}" Margin="6,0,0,0" />
+                        <TextBox Text="{Binding NewDataFolder, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+                    <CheckBox Content="Mevcut verileri yeni klasöre kopyala" IsChecked="{Binding CopyExisting}" Margin="0,8,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Klasörü uygula" Command="{Binding ApplyFolderCommand}" />
+                        <Button Content="Klasörü aç" Command="{Binding OpenFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="İçe ve dışa aktarma">
+                <StackPanel>
+                    <TextBlock TextWrapping="Wrap" Foreground="#555" Margin="0,0,0,6"
+                               Text="Tüm veriler (kurallar, firmalar, ayarlar) tek bir .nmbackup dosyasına aktarılır. Eski sürümlerde alınmış yedekler yeni sürümlerde otomatik yükseltilerek açılır." />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <RadioButton Content="Mevcut verilerle birleştir" IsChecked="{Binding ImportMerge}" Margin="0,0,16,0" />
+                        <RadioButton Content="Mevcut verilerin yerine koy" />
+                    </StackPanel>
+                    <CheckBox Content="İçe aktarmadan önce otomatik yedek al" IsChecked="{Binding AutoBackupBeforeImport}" Margin="0,0,0,8" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Dışa aktar..." Command="{Binding ExportCommand}" />
+                        <Button Content="İçe aktar..." Command="{Binding ImportCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="İzleme">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Yenileme aralığı (saniye)" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1" Width="100" HorizontalAlignment="Left" Margin="0,2" Text="{Binding RefreshIntervalSeconds}" />
+                    <TextBlock Grid.Row="1" Text="Kapanan bağlantı listede kalma süresi (sn)" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Width="100" HorizontalAlignment="Left" Margin="0,2" Text="{Binding KeepClosedSeconds}" />
+                    <TextBlock Grid.Row="2" Text="Bellekte tutulacak geçmiş kaydı" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Width="100" HorizontalAlignment="Left" Margin="0,2" Text="{Binding MaxHistory}" />
+                    <TextBlock Grid.Row="3" Text="ASN veritabanı adresi (IPv4)" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2" Text="{Binding AsnUrlV4}" />
+                    <TextBlock Grid.Row="4" Text="ASN veritabanı adresi (IPv6)" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Margin="0,2" Text="{Binding AsnUrlV6}" />
+                </Grid>
+            </GroupBox>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="Ayarları kaydet" Command="{Binding SaveSettingsCommand}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="#2E7D32" TextWrapping="Wrap" Margin="6,0,0,0" />
+            </StackPanel>
+
+            <GroupBox Header="Hakkında">
+                <StackPanel>
+                    <TextBlock Text="{Binding Version}" FontWeight="SemiBold" />
+                    <TextBlock Text="Yüklü modüller:" Margin="0,6,0,2" />
+                    <ItemsControl ItemsSource="{Binding Modules}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Saklanan veri bölümleri:" Margin="0,6,0,2" />
+                    <ItemsControl ItemsSource="{Binding Sections}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding StringFormat='• {0}'}" /></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
