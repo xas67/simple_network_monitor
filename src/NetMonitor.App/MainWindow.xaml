@@ -1,0 +1,21 @@
+<Window x:Class="NetMonitor.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:NetMonitor.App.Views"
+        Title="{Binding Title}" Width="1280" Height="760" MinWidth="900" MinHeight="500"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13">
+    <TabControl Margin="6">
+        <TabItem Header="  Bağlantılar  ">
+            <views:ConnectionsView DataContext="{Binding Connections}" />
+        </TabItem>
+        <TabItem Header="  Engellenenler  ">
+            <views:BlockRulesView DataContext="{Binding BlockRules}" />
+        </TabItem>
+        <TabItem Header="  Firmalar ve Renkler  ">
+            <views:CompaniesView DataContext="{Binding Companies}" />
+        </TabItem>
+        <TabItem Header="  Ayarlar  ">
+            <views:SettingsView DataContext="{Binding Settings}" />
+        </TabItem>
+    </TabControl>
+</Window>

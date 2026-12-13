@@ -1,0 +1,58 @@
+<UserControl x:Class="NetMonitor.App.Views.BlockRulesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="8">
+        <GroupBox DockPanel.Dock="Top" Header="Yeni engelleme kuralı">
+            <StackPanel>
+                <WrapPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="IP adresi veya aralığı" />
+                        <TextBox Width="260" Text="{Binding NewRange, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Yön" />
+                        <ComboBox Width="140" ItemsSource="{Binding Directions}" SelectedItem="{Binding NewDirection}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Süre" />
+                        <ComboBox Width="110" ItemsSource="{Binding Durations}" SelectedItem="{Binding NewDuration}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Not (isteğe bağlı)" />
+                        <TextBox Width="220" Text="{Binding NewNote}" />
+                    </StackPanel>
+                    <Button Content="Engelle" Command="{Binding AddCommand}" VerticalAlignment="Bottom" IsDefault="True" />
+                </WrapPanel>
+                <TextBlock Text="{Binding RangeHint}" Foreground="#666" Margin="0,4,0,0" />
+            </StackPanel>
+        </GroupBox>
+
+        <Border DockPanel.Dock="Top" Background="#FFF3E0" BorderBrush="#FFB74D" BorderThickness="1" Padding="8" Margin="0,0,0,8"
+                Visibility="{Binding HasErrors, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" />
+        </Border>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+            <Button Content="Seçili kuralı sil" Command="{Binding RemoveCommand}" />
+            <Button Content="Güvenlik duvarıyla yeniden eşitle" Command="{Binding ResyncCommand}" />
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Foreground="#555" Margin="10,0,0,0" />
+        </DockPanel>
+
+        <DataGrid ItemsSource="{Binding Rules}" SelectedItem="{Binding Selected}" SelectionMode="Single" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Etkin" Width="55">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Adres / aralık" Binding="{Binding Range}" Width="220" IsReadOnly="True" />
+                <DataGridTextColumn Header="Yön" Binding="{Binding Direction}" Width="110" IsReadOnly="True" />
+                <DataGridTextColumn Header="Bitiş" Binding="{Binding Expires}" Width="170" IsReadOnly="True" />
+                <DataGridTextColumn Header="Eklenme" Binding="{Binding Created}" Width="130" IsReadOnly="True" />
+                <DataGridTextColumn Header="Not" Binding="{Binding Note}" Width="*" IsReadOnly="True" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

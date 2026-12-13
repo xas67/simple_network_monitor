@@ -1,0 +1,74 @@
+<UserControl x:Class="NetMonitor.App.Views.CompaniesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="8">
+        <GroupBox DockPanel.Dock="Top" Header="IP → firma veritabanı (ASN)">
+            <StackPanel>
+                <TextBlock Text="{Binding AsnStatus}" TextWrapping="Wrap" Margin="0,0,0,6" />
+                <WrapPanel>
+                    <Button Content="İnternetten indir / güncelle" Command="{Binding DownloadAsnCommand}" />
+                    <Button Content="Dosyadan yükle..." Command="{Binding ImportAsnFileCommand}" />
+                    <TextBlock Text="Kaynak: iptoasn.com (kamu malı). Dosya veri klasöründeki ipdb altında tutulur."
+                               Foreground="#666" VerticalAlignment="Center" Margin="6,0,0,0" />
+                </WrapPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+            <Button Content="Kaydet" Command="{Binding SaveCommand}" FontWeight="SemiBold" />
+            <Button Content="Değişiklikleri geri al" Command="{Binding RevertCommand}" />
+            <Button Content="Varsayılan firma renkleri" Command="{Binding ResetDefaultsCommand}" />
+        </DockPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Firmalar ve renkleri" Margin="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#666" Margin="0,0,0,6"
+                               Text="Renk #RRGGBB biçiminde. 'AS adında geçenler' alanındaki kelimeler (virgülle ayrılmış) ASN veritabanındaki adla eşleşirse adres bu firmaya bağlanır. Listede olmayan firmalar otomatik renk alır." />
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="Firma ekle" Command="{Binding AddCompanyCommand}" />
+                        <Button Content="Seçileni sil" Command="{Binding RemoveCompanyCommand}" />
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Companies}" SelectedItem="{Binding SelectedCompany}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="" Width="24">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Color, Converter={StaticResource HexToBrush}}" Width="16" Height="16" CornerRadius="3" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Firma" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="150" />
+                            <DataGridTextColumn Header="Renk" Binding="{Binding Color, UpdateSourceTrigger=PropertyChanged}" Width="85" />
+                            <DataGridTextColumn Header="AS adında geçenler" Binding="{Binding Patterns}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Header="Kendi tanımladığım aralıklar">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="#666" Margin="0,0,0,6"
+                               Text="Burada tanımlanan aralıklar her zaman önceliklidir (örn. iş yeri ağı)." />
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Content="Aralık ekle" Command="{Binding AddRangeCommand}" />
+                        <Button Content="Seçileni sil" Command="{Binding RemoveRangeCommand}" />
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding CustomRanges}" SelectedItem="{Binding SelectedRange}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Aralık" Binding="{Binding Range}" Width="150" />
+                            <DataGridTextColumn Header="Firma" Binding="{Binding Company}" Width="120" />
+                            <DataGridTextColumn Header="Not" Binding="{Binding Note}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</UserControl>
